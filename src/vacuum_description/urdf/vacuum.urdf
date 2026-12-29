@@ -106,4 +106,50 @@
     </plugin>
   </gazebo>
 
+  <!-- ===== LiDAR: a small cylinder on top of the body ===== -->
+  <link name="lidar_link">
+    <visual>
+      <geometry><cylinder radius="0.03" length="0.04"/></geometry>
+      <material name="blue"><color rgba="0.1 0.3 0.8 1"/></material>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.03" length="0.04"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.000036" ixy="0" ixz="0" iyy="0.000036" iyz="0" izz="0.000045"/>
+    </inertial>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0 0 0.06"/>   <!-- body top is at 0.04, so it sits on top -->
+  </joint>
+
+  <!-- The actual sensor, simulated by Gazebo -->
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <topic>scan</topic>
+      <gz_frame_id>lidar_link</gz_frame_id>
+      <update_rate>10</update_rate>        <!-- 10 scans per second -->
+      <always_on>true</always_on>
+      <visualize>true</visualize>          <!-- draw the beams in Gazebo -->
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>360</samples>         <!-- one measurement per degree -->
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.12</min>                  <!-- ignore anything closer than 12 cm -->
+          <max>8.0</max>                   <!-- can't see further than 8 m -->
+          <resolution>0.01</resolution>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+
 </robot>

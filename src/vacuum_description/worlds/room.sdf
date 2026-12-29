@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="room">
+
+    <!-- Systems Gazebo runs: physics, GUI commands, drawing the scene, and sensors -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- Floor -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- A 4 m x 4 m room with one box inside -->
+    <model name="room_walls">
+      <static>true</static>
+      <link name="link">
+        <!-- North wall -->
+        <collision name="north_c"><pose>0 2 0.25 0 0 0</pose><geometry><box><size>4.1 0.1 0.5</size></box></geometry></collision>
+        <visual name="north_v"><pose>0 2 0.25 0 0 0</pose><geometry><box><size>4.1 0.1 0.5</size></box></geometry></visual>
+        <!-- South wall -->
+        <collision name="south_c"><pose>0 -2 0.25 0 0 0</pose><geometry><box><size>4.1 0.1 0.5</size></box></geometry></collision>
+        <visual name="south_v"><pose>0 -2 0.25 0 0 0</pose><geometry><box><size>4.1 0.1 0.5</size></box></geometry></visual>
+        <!-- East wall -->
+        <collision name="east_c"><pose>2 0 0.25 0 0 0</pose><geometry><box><size>0.1 4.1 0.5</size></box></geometry></collision>
+        <visual name="east_v"><pose>2 0 0.25 0 0 0</pose><geometry><box><size>0.1 4.1 0.5</size></box></geometry></visual>
+        <!-- West wall -->
+        <collision name="west_c"><pose>-2 0 0.25 0 0 0</pose><geometry><box><size>0.1 4.1 0.5</size></box></geometry></collision>
+        <visual name="west_v"><pose>-2 0 0.25 0 0 0</pose><geometry><box><size>0.1 4.1 0.5</size></box></geometry></visual>
+        <!-- A box, like a piece of furniture -->
+        <collision name="box_c"><pose>1 0.8 0.25 0 0 0</pose><geometry><box><size>0.4 0.4 0.5</size></box></geometry></collision>
+        <visual name="box_v"><pose>1 0.8 0.25 0 0 0</pose><geometry><box><size>0.4 0.4 0.5</size></box></geometry></visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
